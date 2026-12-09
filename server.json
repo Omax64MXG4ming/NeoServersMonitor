@@ -1,0 +1,18 @@
+{
+  "servers": [
+    {
+      "id": "neo-ps",
+      "name": "Neo PS",
+      "url": "https://neops.x10.mx/",
+      "method": "GET",
+      "expected_status": 200
+    },
+    {
+      "id": "neo-api",
+      "name": "Neo PS API Saver",
+      "url": "https://neops-api-saver.vercel.app/api/upload",
+      "method": "GET",
+      "expected_status": 200
+    }
+  ]
+}
