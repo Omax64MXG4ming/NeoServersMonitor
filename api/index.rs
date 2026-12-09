@@ -67,7 +67,10 @@ fn query_params(req: &Request) -> HashMap<String, String> {
     }).unwrap_or_default()
 }
 
-fn response(status: StatusCode, value: Value) -> Result<Response<Body>, Error> {
+fn response(
+    status: StatusCode,
+    value: Value,
+) -> Result<Response<ResponseBody>, Error> {
     Ok(Response::builder()
         .status(status)
         .header("Content-Type", "application/json; charset=utf-8")
@@ -75,9 +78,8 @@ fn response(status: StatusCode, value: Value) -> Result<Response<Body>, Error> {
         .header("Access-Control-Allow-Origin", "*")
         .header("Access-Control-Allow-Methods", "GET, OPTIONS")
         .header("Access-Control-Allow-Headers", "Content-Type")
-        .body(Body::Text(value.to_string()))?)
+        .body(ResponseBody::from(value.to_string()))?)
 }
-
 async fn check_server(client: &Client, server: ServerConfig) -> ServerResult {
     let checked_at = now();
     let method = if server.method.eq_ignore_ascii_case("HEAD") { Method::HEAD } else { Method::GET };
@@ -113,7 +115,7 @@ async fn check_server(client: &Client, server: ServerConfig) -> ServerResult {
     }
 }
 
-async fn handler(req: Request) -> Result<Response<Body>, Error> {
+async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
     if req.method() == "OPTIONS" {
         return response(StatusCode::OK, json!({"ok": true}));
     }
@@ -191,5 +193,5 @@ fn clean(value: Option<&String>) -> String {
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
-    run(handler).await
+    run(service_fn(handler)).await
 }
