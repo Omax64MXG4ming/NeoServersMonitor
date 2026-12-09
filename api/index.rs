@@ -8,7 +8,15 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 use url::form_urlencoded;
-use vercel_runtime::{run, Body, Error, Request, Response, StatusCode};
+use http::StatusCode;
+use vercel_runtime::{
+    run,
+    service_fn,
+    Error,
+    Request,
+    Response,
+    ResponseBody,
+};
 
 static VISITORS: Lazy<Mutex<HashMap<String, Visitor>>> =
     Lazy::new(|| Mutex::new(HashMap::new()));
