@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <title>Neo Server Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div><span class="eyebrow">NEO INFRASTRUCTURE</span><h1>Server Monitor</h1><p>Estado en vivo de servicios y actividad del dashboard</p></div>
+      <span class="live"><i></i> MONITOREO ACTIVO</span>
+    </header>
+    <section class="stats">
+      <article><span>Online</span><strong id="online">—</strong></article>
+      <article><span>Offline</span><strong id="offline">—</strong></article>
+      <article><span>Degradados</span><strong id="degraded">—</strong></article>
+      <article><span>Visitantes activos</span><strong id="visitors">—</strong></article>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>Servidores</h2><p id="updated">Esperando primera comprobación…</p></div><button id="refresh">Actualizar</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Servicio</th><th>Dominio</th><th>Estado</th><th>Latencia</th><th>HTTP</th></tr></thead><tbody id="servers"><tr><td colspan="5">Cargando…</td></tr></tbody></table></div>
+    </section>
+    <section class="grid">
+      <article class="panel"><h2>Latencia por comprobación</h2><canvas id="latency"></canvas></article>
+      <article class="panel"><h2>Actividad de visitantes</h2><div class="visitor-info"><strong id="visitor-total">—</strong><span>sesiones detectadas en esta instancia</span></div><div id="visitor-list" class="visitor-list">Cargando…</div></article>
+    </section>
+    <footer>Neo Server Monitor · Actualización cada 30 segundos · Sin almacenamiento persistente</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
